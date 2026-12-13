@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b1745">
+<title>هبة نافع | مملكة الألغاز</title>
+<style>
+:root{--wine:#54143f;--pink:#d65b99;--rose:#f5dce9;--gold:#e9c36f;--ink:#65334f;--cream:#fffaf0;--green:#287b56;--red:#b94b59}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 15% 5%,#a95a8d 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#8a3c75 0,transparent 35%),linear-gradient(145deg,#35102f,#641b4b 55%,#3a123b);background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ffdf86;outline-offset:3px}
+.app{width:min(100%,560px);margin:auto;padding:14px 14px 28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 14px}
+.brand{font-weight:900;font-size:clamp(19px,5vw,25px);color:#ffe6a7;letter-spacing:.2px}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#f6d7e7;margin-top:4px}
+.wallet{background:#fff4d9;color:#79501f;border:1px solid #f2d48b;border-radius:30px;padding:9px 14px;font-weight:900;white-space:nowrap;box-shadow:0 5px 16px #200a2a55}
+.icon-btn{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:13px;padding:9px 11px}
+.screen{display:none}.screen.active{display:block;animation:appear .28s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(145deg,#fffdfd,#f8e7f0);color:var(--ink);border:2px solid #e8c77d;border-radius:26px;padding:clamp(17px,4vw,25px);margin-top:5px;box-shadow:0 18px 45px #18091e66}
+.hero{text-align:center;padding-top:25px;padding-bottom:25px}
+.crown{font-size:62px;filter:drop-shadow(0 7px 8px #b97aa2)}
+.hero h1{font-size:clamp(25px,7vw,34px);color:#a8497c;margin:5px 0}
+.subtitle{color:#aa8244;font-size:13px;line-height:1.8}
+.hero-copy{line-height:1.9;margin:12px 0 20px}
+.btn{width:100%;border:0;border-radius:15px;padding:14px 13px;margin:6px 0;font-weight:900;font-size:15px;color:white;background:linear-gradient(110deg,#d96ca3,#96396f);box-shadow:0 5px 12px #81345433;transition:transform .15s,filter .15s}
+.btn:active,.world:active,.answer:active{transform:scale(.985)}
+.btn.gold{background:linear-gradient(110deg,#f5df9b,#c18c3c);color:#59391e}
+.btn.light{background:#fff;color:#984875;border:1px solid #e8c6d8;box-shadow:none}
+.btn.dark{background:linear-gradient(110deg,#75456e,#4d2852)}
+.btn.small{width:auto;padding:10px 13px;font-size:13px}
+h2{color:#a84f7e;margin:4px 0 10px;font-size:22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.world{position:relative;min-height:128px;border:2px solid #ebd1df;border-radius:18px;padding:13px 8px;background:white;color:#78425e;font-weight:800;box-shadow:0 5px 12px #63334a10}
+.world span{display:block;font-size:37px;margin-bottom:8px}
+.world small{display:block;color:#a98a9c;font-weight:600;margin-top:6px}
+.world:disabled{opacity:.48;filter:grayscale(.5)}
+.world.done{border-color:#d5b15e;background:#fff9e9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.stat{background:white;padding:10px 4px;border-radius:13px;text-align:center;color:#8c4770;font-size:12px;font-weight:bold;border:1px solid #f0dce6}
+.stat strong{display:block;font-size:19px;margin-top:3px}
+.progress{height:10px;background:#ecd1e0;border-radius:20px;overflow:hidden;margin:13px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#d66c9c,#e7bd68);transition:width .3s}
+.avatar{background:linear-gradient(135deg,#ffe3ef,#fff3db);border-radius:18px;padding:10px;text-align:center;color:#965079;font-weight:900}
+.avatar .face{font-size:52px}
+.question-card{background:#fff;border:1px solid #efd8e4;border-radius:20px;padding:16px 13px;margin:13px 0}
+.question-meta{display:flex;justify-content:space-between;gap:8px;color:#ae7d9a;font-size:12px;font-weight:bold}
+.question-icon{text-align:center;font-size:48px;margin:8px}
+.hint-visual{margin:10px auto 12px;padding:10px;border:2px dashed #dfb2ca;border-radius:17px;background:linear-gradient(135deg,#fff4fa,#fff9e9);text-align:center;color:#884669}
+.hint-picture{display:block;width:min(100%,260px);height:150px;object-fit:contain;margin:0 auto 5px;border-radius:16px;filter:drop-shadow(0 4px 5px #b8799b33)}
+#hintCaption{font-size:12px;font-weight:900;line-height:1.7;margin-top:4px}
+.question{font-size:20px;line-height:1.8;text-align:center;color:#713653;font-weight:800;min-height:62px;display:grid;place-items:center}
+.answers{display:grid;gap:9px;margin:12px 0}
+.answer{width:100%;border:2px solid #e7c4d7;border-radius:14px;padding:13px 12px;background:#fff;color:#743b59;font-size:15px;font-weight:800;text-align:right;transition:.15s}
+.answer .letter{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#f8e8f0;margin-left:8px;color:#a34d7a}
+.answer:hover:not(:disabled){border-color:#d77ca8;background:#fff8fb}
+.answer.right{background:#e0f4e7;border-color:#68ad81;color:#246b43}
+.answer.wrong{background:#ffe7e8;border-color:#d98289;color:#9c3e4a}
+.answer:disabled{cursor:default}
+.feedback{min-height:55px;padding:10px 12px;border-radius:13px;background:#fff7e9;color:#8c682f;text-align:center;line-height:1.7;font-size:13px;font-weight:700}
+.feedback.good{background:#e7f6eb;color:#286c43}.feedback.bad{background:#fff0f0;color:#a0444e}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.tool{background:#fff;border:1px solid #e9c9d9;border-radius:13px;color:#984875;padding:11px 5px;font-size:12px;font-weight:900}
+.tool:disabled{opacity:.4}
+.hidden{display:none!important}
+.result-score{font-size:38px;color:#b8893b;font-weight:900;margin:10px}
+.result-badge{font-size:60px}
+.stats-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:15px 0}
+.stats-list .stat strong{font-size:22px}
+.item{background:white;padding:13px 8px;border-radius:16px;text-align:center;border:1px solid #ecd2df;color:#713c59}
+.item .emoji{font-size:39px;margin-bottom:5px}
+.item p{font-size:12px;color:#a08092}
+.item button{font-size:12px;padding:10px 6px}
+.notice{font-size:12px;line-height:1.8;color:#98728a;text-align:center;margin:12px 0 0}
+.footer{text-align:center;font-size:10px;color:#f5d8e8;margin:20px 0 5px;line-height:1.8}
+.history{padding:10px 12px;border-radius:12px;background:white;margin:7px 0;font-size:13px;line-height:1.7}
+.history b{color:#8b4770}
+@media(max-width:360px){.app{padding:9px}.grid{gap:7px}.world{min-height:115px}.tools{gap:5px}.tool{font-size:11px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand">👑 HIBA NAFEA <small>THE ROYAL RIDDLE KINGDOM</small></div>
+ <div style="display:flex;align-items:center;gap:7px"><button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="الصوت">🔊</button><div class="wallet">💎 <span id="gems">50</span></div></div>
+</header>
+
+<section id="login" class="screen panel hero">
+ <div class="crown">👑</div>
+ <h1>من اللاعب اليوم؟</h1>
+ <p class="subtitle">اكتبي اسمكِ حتى نحفظ مرحلتكِ ونتائجكِ في ملف خاص بكِ.</p>
+ <input id="playerName" type="text" maxlength="30" autocomplete="name" placeholder="اكتبي اسم اللاعب هنا" style="width:100%;padding:15px;border:2px solid #e6b4ce;border-radius:14px;text-align:center;font:inherit;margin:12px 0">
+ <button class="btn gold" onclick="enterPlayer()">ابدأ اللعب ✨</button>
+ <p class="notice">عند العودة اكتبي الاسم نفسه لاستكمال تقدمكِ.</p>
+ <div id="knownPlayers" class="subtitle"></div>
+ <div id="syncStatus" class="subtitle" style="margin-top:10px;font-size:12px">☁️ ستتم مزامنة المرحلة والنتائج بين الأجهزة</div>
+</section>
+
+<section id="home" class="screen panel hero">
+ <div class="crown" id="homeAvatar">👸🏻</div>
+ <h1>الأميرة هبة نافع</h1>
+ <div class="subtitle">مرحباً <b id="welcomePlayer">بالأميرة</b> في مملكة الألغاز الملكية</div>
+ <p class="hero-copy">استعدّي لمغامرة مليئة بالألغاز والأسئلة الذكية!<br>فكّري، اكتشفي، اجمعي الجواهر وافتحي العوالم السرية.</p>
+ <button class="btn gold" onclick="map()">🏰 دخول المملكة</button>
+ <button class="btn" onclick="store()">👗 متجر الأميرة</button>
+ <button class="btn light" onclick="profile()">🌟 إنجازاتي وسجلّي</button>
+ <button class="btn gold" onclick="showLastResult()">🏆 نتيجتي الأخيرة</button>
+ <button class="btn light" onclick="daily()">🎁 الهدية اليومية</button>
+ <button class="btn light" onclick="switchPlayer()">👤 تغيير اللاعب</button>
+ <p class="notice">اللعبة تحفظ تقدمكِ تلقائياً على هذا الجهاز.</p>
+</section>
+
+<section id="map" class="screen panel">
+ <div class="section-head"><h2>🗺️ خريطة المملكة</h2><span class="subtitle">30 مرحلة • 300 سؤال فريد</span></div>
+ <p class="subtitle">أكملي تحديات المراحل الثلاثين لفتح المرحلة التالية.</p>
+ <div class="grid" id="worlds"></div>
+ <button class="btn light" onclick="go('home')">العودة للرئيسية</button>
+</section>
+
+<section id="quiz" class="screen panel">
+ <div class="avatar"><div class="face" id="gameAvatar">👸🏻</div><div>الأميرة هبة</div></div>
+ <div class="stats">
+  <div class="stat">⭐ النقاط<strong id="score">0</strong></div>
+  <div class="stat">السؤال<strong id="number">1/10</strong></div>
+  <div class="stat">💎 الجواهر<strong id="gameGems">50</strong></div>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="question-card">
+  <div class="question-meta"><span id="category">ألغاز</span><span id="worldLabel">المملكة الأولى</span></div>
+  <div class="question-icon" id="qicon">🧩</div>
+  <div id="hintVisual" class="hint-visual hidden" aria-live="polite">
+   <img id="clueImage" class="hint-picture" alt="صورة التلميح" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' rx='20' fill='%23fff0f7'/%3E%3Ctext x='120' y='100' font-size='76' text-anchor='middle'%3E🔍%3C/text%3E%3C/svg%3E">
+   <div id="hintCaption">تلميح بصري يساعدكِ على اكتشاف الإجابة</div>
+  </div>
+  <div class="question" id="question"></div>
+ </div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="message" aria-live="polite">اختاري الإجابة الصحيحة يا أميرة!</div>
+ <div class="tools">
+  <button class="tool" id="hint" onclick="hint()">💡 تلميح<br>5 💎</button>
+  <button class="tool" id="fifty" onclick="fifty()">✂️ حذف إجابتين<br>8 💎</button>
+  <button class="tool" id="skip" onclick="skip()">⏭️ تخطي<br>10 💎</button>
+ </div>
+ <button class="btn gold hidden" id="next" onclick="next()">السؤال التالي ←</button>
+ <button class="btn light" onclick="leaveQuiz()">الخروج إلى الخريطة</button>
+</section>
+
+<section id="result" class="screen panel hero">
+ <div class="result-badge" id="resultIcon">👑</div>
+ <h2 id="resultTitle">أحسنتِ يا أميرة!</h2>
+ <p id="resultText"></p>
+ <div class="result-score" id="resultPoints">0 ⭐</div>
+ <div class="stats-list">
+  <div class="stat">الإجابات الصحيحة<strong id="correctCount">0</strong></div>
+  <div class="stat">الجواهر المكتسبة<strong id="earnedGems">0</strong></div>
+ </div>
+ <div id="resultReview"></div>
+ <button class="btn gold" id="continue" onclick="nextWorld()">متابعة المغامرة ✨</button>
+ <button class="btn light" onclick="map()">خريطة المملكة</button>
+ <button class="btn light" onclick="go('home')">الرئيسية</button>
+</section>
+
+<section id="store" class="screen panel">
+ <h2>👗 متجر الأميرة</h2><p class="subtitle">استخدمي الجواهر لفتح إطلالات جديدة.</p>
+ <div class="grid" id="shop"></div>
+ <button class="btn light" onclick="go('home')">رجوع</button>
+</section>
+
+<section id="profile" class="screen panel">
+ <div class="hero" style="padding:5px"><div class="crown" id="profileAvatar">👸🏻</div><h2>الأميرة هبة نافع</h2><p class="subtitle">سجل ملكة الألغاز</p></div>
+ <div class="stats-list">
+  <div class="stat">⭐ مجموع النجوم<strong id="pStars">0</strong></div>
+  <div class="stat">💎 رصيد الجواهر<strong id="pGems">0</strong></div>
+  <div class="stat">🏰 الممالك المفتوحة<strong id="pWorlds">1</strong></div>
+  <div class="stat">🏆 أفضل نتيجة<strong id="pBest">0</strong></div>
+ </div>
+ <p>الإطلالات التي تملكينها: <b id="pClothes">1</b></p>
+ <h2 style="font-size:17px">📜 آخر النتائج</h2><div id="history"></div>
+ <button class="btn gold" onclick="showLastResult()">🏆 عرض نتيجتي الأخيرة</button>
+ <button class="btn light" onclick="go('home')">رجوع</button>
+</section>
+<div class="footer">HIBA NAFEA © ROYAL PRINCESS KINGDOM<br>صُممت بحب لتكون مغامرة ممتعة وذكية 💗</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const worldData=[
+ ["حديقة الزهور","🌸"],["قصر الأسرار","🏰"],["غابة السحر","🦋"],["بحر الجواهر","🧜🏻‍♀️"],["مملكة النجوم","🌟"],
+ ["وادي الأقمار","🌙"],["جزيرة اللآلئ","🐚"],["قلعة التنين","🐉"],["مدينة الأحلام","🏙️"],["حدائق الفراشات","🦋"],
+ ["كهف البلورات","💎"],["شلالات قوس قزح","🌈"],["مملكة الثلج","❄️"],["غابة العجائب","🌳"],["قصر الذهب","👑"],
+ ["جزيرة الكنوز","🏝️"],["بوابة الزمن","⌛"],["سماء الطيور","🕊️"],["بحيرة الأمنيات","🦢"],["وادي الشجعان","🛡️"],
+ ["مدينة الروبوتات","🤖"],["كوكب المعرفة","🪐"],["مملكة الألوان","🎨"],["حديقة الحيوانات","🦁"],["قصر الحكمة","📚"],
+ ["جزيرة المغامرات","⛵"],["مجرة الأبطال","🚀"],["عرش الألماس","💠"],["مملكة السعادة","🎀"],["القصر الملكي الكبير","🏆"]
+];
+const worlds=worldData.map(([name,icon],i)=>({name,icon,title:"المرحلة "+(i+1)}));
+// كل سؤال: التصنيف، الرمز، السؤال، الخيارات، رقم الإجابة، التفسير
+const bank=[
+["ألغاز","🧩","شيء له أسنان ولا يعض، ما هو؟",["المشط","الأسد","المنشار","التمساح"],0,"المشط له أسنان تُستخدم لترتيب الشعر، لكنه لا يعض."],
+["حساب","🔢","كم يساوي 9 + 6؟",["14","15","16","13"],1,"عند جمع 9 و6 يكون الناتج 15."],
+["حيوانات","🐪","ما الحيوان الذي يُلقّب بسفينة الصحراء؟",["الحصان","الجمل","الفيل","الغزال"],1,"الجمل يتحمل العطش والسير في الصحراء."],
+["ذكاء","🎹","له مفاتيح كثيرة لكنه لا يفتح الأبواب، ما هو؟",["البيانو","البيت","السيارة","الخزانة"],0,"مفاتيح البيانو تصنع النغمات الموسيقية."],
+["طبيعة","🌈","كم لوناً يظهر عادةً في قوس قزح؟",["5","7","9","4"],1,"ألوان قوس قزح السبعة تبدأ بالأحمر وتنتهي بالبَنفسجي."],
+["حساب","🍎","معكِ 12 تفاحة وأكلتِ 4، كم تفاحة بقيت؟",["6","8","9","7"],1,"نطرح 4 من 12 فيتبقى 8."],
+["لغة","📚","ما جمع كلمة (كتاب)؟",["كاتب","مكتبة","كتب","كتابة"],2,"جمع كتاب هو كُتُب."],
+["حيوانات","🐝","ماذا تنتج النحلة؟",["الحليب","العسل","الزيت","القطن"],1,"تجمع النحلة رحيق الأزهار وتنتج العسل."],
+["ذكاء","🪞","شيء يعكس صورتكِ عندما تنظرين إليه؟",["المرآة","النافذة","الورقة","الوسادة"],0,"المرآة تعكس الضوء فتظهر صورتكِ."],
+["حساب","✖️","كم يساوي 7 × 5؟",["30","35","40","25"],1,"سبعة مضروبة في خمسة تساوي 35."],
+["معلومات","🌍","على أي كوكب نعيش؟",["المريخ","الأرض","الزهرة","زحل"],1,"الأرض هي الكوكب الذي نعيش عليه."],
+["ألغاز","🕳️","كلما أخذتِ منه كَبُر، ما هو؟",["الحفرة","الكتاب","الطعام","الصندوق"],0,"كلما أزلنا التراب من الحفرة اتسعت وكبرت."],
+["حيوانات","🦒","أي حيوان يمتلك رقبة طويلة جداً؟",["الزرافة","القطة","الأرنب","الدب"],0,"الزرافة معروفة برقبتها الطويلة."],
+["حساب","➗","كم يساوي 42 ÷ 6؟",["6","7","8","9"],1,"لأن 6 × 7 = 42، فالناتج 7."],
+["علوم","🌱","ما أهم ما يحتاجه النبات لينمو؟",["الماء والضوء","الدخان","البلاستيك","الرمل فقط"],0,"يحتاج النبات إلى الماء والضوء والهواء وعناصر غذائية."],
+["معلومات","⏰","كم دقيقة في الساعة الواحدة؟",["30","60","100","90"],1,"الساعة الواحدة تساوي 60 دقيقة."],
+["علوم","🧊","ماذا يحدث للجليد عندما ترتفع حرارته؟",["يتحول إلى ماء","يتحول إلى خشب","يزداد صلابة","يختفي بلا أثر"],0,"ينصهر الجليد ويتحول من الحالة الصلبة إلى السائلة."],
+["جغرافيا","🗺️","في أي قارة يقع العراق؟",["آسيا","أوروبا","أفريقيا","أستراليا"],0,"يقع العراق في قارة آسيا، ضمن منطقة غرب آسيا."],
+["حساب","➕","كم يساوي 25 + 17؟",["40","42","45","41"],1,"25 + 17 = 42."],
+["حيوانات","🐧","أي طائر من الآتي لا يستطيع الطيران؟",["النسر","البطريق","الحمامة","الصقر"],1,"البطريق طائر لا يطير، لكنه سبّاح ماهر."],
+["ذكاء","🏃","إذا تجاوزتِ المتسابقة التي في المركز الثاني، فما مركزكِ؟",["الأول","الثاني","الثالث","الرابع"],1,"تصبحين في المركز الثاني لأنكِ أخذتِ مكان صاحبة المركز الثاني."],
+["جغرافيا","🌊","ما أكبر محيط على سطح الأرض؟",["الهادئ","الأطلسي","الهندي","المتجمد الشمالي"],0,"المحيط الهادئ هو الأكبر مساحةً."],
+["حساب","🔢","ما نصف العدد 80؟",["30","40","50","60"],1,"نصف 80 هو 40 لأن 40 + 40 = 80."],
+["ألغاز","🕯️","كلما طال قَصُر، ما هو؟",["الشمعة","الطريق","الحبل","القلم"],0,"كلما احترقت الشمعة أكثر قصر طولها."],
+["طبيعة","☀️","ما مصدر الضوء والحرارة الأساسي للأرض؟",["القمر","الشمس","النجوم البعيدة","المصباح"],1,"الشمس هي المصدر الأساسي للطاقة والضوء على الأرض."],
+["علوم","💧","ما الصيغة الكيميائية للماء؟",["CO2","H2O","O2","NaCl"],1,"يتكون جزيء الماء من ذرتي هيدروجين وذرة أكسجين."],
+["لغة","✍️","ما ضد كلمة (شجاع)؟",["كريم","جبان","قوي","سريع"],1,"ضد شجاع هو جبان."],
+["حساب","🔺","كم ضلعاً للمثلث؟",["2","3","4","5"],1,"المثلث شكل هندسي له ثلاثة أضلاع."],
+["معلومات","🧭","ما الاتجاه الذي تشرق منه الشمس؟",["الغرب","الشمال","الشرق","الجنوب"],2,"تشرق الشمس من جهة الشرق ظاهرياً."],
+["ذكاء","🧠","أيهما أثقل: كيلوغرام من الحديد أم كيلوغرام من القطن؟",["الحديد","القطن","متساويان","لا يمكن معرفة ذلك"],2,"كلاهما كيلوغرام واحد، لذلك يتساويان في الوزن."],
+["علوم","🫁","أي عضو نستخدمه أساساً للتنفس؟",["القلب","الرئتان","المعدة","الكبد"],1,"الرئتان تستقبلان الأكسجين وتطرحان ثاني أكسيد الكربون."],
+["حساب","➖","كم يساوي 100 - 37؟",["63","67","73","53"],0,"100 ناقص 37 يساوي 63."],
+["حيوانات","🐬","الدلفين يُصنّف ضمن أي مجموعة؟",["الأسماك","الثدييات","الزواحف","الطيور"],1,"الدلفين من الثدييات؛ يتنفس الهواء ويرضع صغاره."],
+["لغة","🔤","أيّ الكلمات الآتية فعل؟",["مدرسة","يكتب","قلم","جميل"],1,"يكتب فعل مضارع يدل على حدوث الكتابة."],
+["فضاء","🪐","ما الكوكب المعروف بحلقاته الجميلة؟",["عطارد","زحل","الأرض","المريخ"],1,"زحل مشهور بحلقاته الواسعة المكوّنة من الجليد والصخور."],
+["حساب","🧮","إذا كان معكِ 5 أكياس في كل كيس 4 كرات، فكم كرة لديكِ؟",["9","15","20","25"],2,"نضرب 5 × 4 فيكون المجموع 20 كرة."],
+["ألغاز","🔒","ما الشيء الذي يفتح الأقفال وليس مفتاحاً عادياً، وقد يكون كلمة؟",["كلمة المرور","المرآة","الساعة","الكتاب"],0,"كلمة المرور تتيح فتح الحسابات والأجهزة المحمية."],
+["طبيعة","🌳","ما الغاز الذي تمتصه النباتات من الهواء في عملية البناء الضوئي؟",["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],1,"تمتص النباتات ثاني أكسيد الكربون وتستخدمه في البناء الضوئي."],
+["جغرافيا","🏔️","ما اسم أعلى جبل في العالم فوق مستوى سطح البحر؟",["إيفرست","أطلس","كيليمنجارو","الجودي"],0,"قمة إيفرست هي الأعلى فوق مستوى سطح البحر."],
+["حساب","📐","ما محيط مربع طول ضلعه 5 سم؟",["10 سم","15 سم","20 سم","25 سم"],2,"محيط المربع يساوي أربعة أضعاف طول الضلع: 4 × 5 = 20 سم."],
+["معلومات","📅","كم شهراً في السنة الميلادية؟",["10","11","12","13"],2,"السنة الميلادية تتكون من اثني عشر شهراً."],
+["علوم","🧲","أي مادة تنجذب عادةً إلى المغناطيس؟",["الخشب","الحديد","الزجاج","الورق"],1,"الحديد من المواد التي تنجذب إلى المغناطيس."],
+["لغة","📖","ما مفرد كلمة (أقلام)؟",["قلم","قلمان","قلمة","قلام"],0,"مفرد أقلام هو قلم."],
+["حساب","🔢","ما العدد التالي في النمط: 2، 4، 6، 8، ...؟",["9","10","11","12"],1,"النمط يزيد بمقدار 2، لذلك العدد التالي هو 10."],
+["معلومات","🇮🇶","ما عاصمة العراق؟",["البصرة","الموصل","بغداد","أربيل"],2,"بغداد هي عاصمة جمهورية العراق."],
+["علوم","🌡️","بأي أداة نقيس درجة الحرارة؟",["المسطرة","الميزان","المحرار","البوصلة"],2,"المحرار أو ميزان الحرارة يُستخدم لقياس درجة الحرارة."],
+["ألغاز","🕰️","له عقارب ولا يصفق، ما هو؟",["الساعة","الأخطبوط","الشجرة","البوصلة"],0,"للساعة عقارب تشير إلى الوقت."],
+["حساب","🧩","كم يساوي 9 × 9؟",["72","81","90","99"],1,"تسعة في تسعة تساوي 81."],
+["علوم","🌙","ما اسم التابع الطبيعي للأرض؟",["الشمس","القمر","المريخ","الزهرة"],1,"القمر هو التابع الطبيعي الوحيد للأرض."],
+["ذكاء","🧺","في سلة 3 تفاحات، أخذتِ تفاحتين. كم تفاحة أصبحت معكِ؟",["1","2","3","5"],1,"أخذتِ تفاحتين، إذن أصبحت معكِ تفاحتان."],
+["فضاء","✨","ما اسم المجرة التي تضم مجموعتنا الشمسية؟",["درب التبانة","أندروميدا","سحابة ماجلان","مجرة المثلث"],0,"تقع مجموعتنا الشمسية داخل مجرة درب التبانة."]
+];
+
+// بنك إضافي من 250 سؤالاً جديداً، ليصبح المجموع 300 سؤال فريد.
+// الأسئلة مرتبة في 30 مجموعة ثابتة، عشر أسئلة مستقلة لكل مرحلة.
+const extraRows = {
+"حساب": [
+["كم يساوي 14 + 18؟","32"],["كم يساوي 27 + 16؟","43"],["كم يساوي 35 + 28؟","63"],["كم يساوي 46 + 17؟","63"],["كم يساوي 58 + 24؟","82"],
+["كم يساوي 90 - 36؟","54"],["كم يساوي 75 - 29؟","46"],["كم يساوي 100 - 48؟","52"],["كم يساوي 83 - 27؟","56"],["كم يساوي 64 - 19؟","45"],
+["كم يساوي 8 × 6؟","48"],["كم يساوي 9 × 7؟","63"],["كم يساوي 12 × 4؟","48"],["كم يساوي 11 × 8؟","88"],["كم يساوي 6 × 7؟","42"],
+["كم يساوي 56 ÷ 8؟","7"],["كم يساوي 72 ÷ 9؟","8"],["كم يساوي 96 ÷ 12؟","8"],["كم يساوي 81 ÷ 9؟","9"],["كم يساوي 63 ÷ 7؟","9"],
+["ما العدد الذي إذا أضفنا إليه 15 أصبح 40؟","25"],["ما العدد الذي إذا طرحنا منه 9 أصبح 21؟","30"],["ما ثلث العدد  ninety؟".replace("ninety","90"),"30"],["ما ربع العدد 100؟","25"],["ما ضعف العدد 37؟","74"],
+["كم دقيقة في ساعتين؟","120"],["كم سنتيمتراً في المتر؟","100"],["كم يوماً في أسبوعين؟","14"],["كم ضلعاً في شكلين سداسيين معاً؟","12"],["إذا كان ثمن القلم 250 ديناراً، فكم ثمن قلمين؟","500"],
+["ما العدد الزوجي التالي بعد 38؟","40"],["ما العدد الفردي السابق للعدد 20؟","19"],["ما ناتج 5 × 5 + 5؟","30"],["ما ناتج 40 ÷ 5 + 2؟","10"],["كم يساوي 3 أس 2؟","9"],
+["ما قيمة الرقم 5 في العدد 352؟","50"],["ما العدد الأكبر: 0.8 أم 0.5؟","0.8"],["كم نصفاً في العدد 6؟","12"],["كم ربعاً في الواحد الصحيح؟","4"],["ما مجموع زوايا المثلث؟","180 درجة"],
+["ما محيط مستطيل طوله 8 وعرضه 3؟","22"],["ما مساحة مربع طول ضلعه 6؟","36"],["كم يساوي 15% من 100؟","15"],["إذا بدأت الحصة 8 وانتهت 9، فكم مدتها بالدقائق؟","60"],["ما العدد التالي: 5، 10، 15، 20؟","25"],
+["كم يساوي 125 + 75؟","200"],["كم يساوي 200 - 85؟","115"],["كم يساوي 13 × 3؟","39"],["كم يساوي 144 ÷ 12؟","12"],["ما متوسط العددين 10 و20؟","15"]
+],
+"لغة عربية": [
+["ما مرادف كلمة سعيد؟","فرح"],["ما ضد كلمة طويل؟","قصير"],["ما جمع كلمة مدينة؟","مدن"],["ما مفرد كلمة أشجار؟","شجرة"],["ما مثنى كلمة كتاب؟","كتابان"],
+["أي الكلمات اسم؟","مدرسة"],["أي الكلمات فعل ماضٍ؟","كتبَ"],["أي الكلمات حرف جر؟","من"],["ما ضد كلمة قريب؟","بعيد"],["ما مرادف كلمة شجاع؟","جريء"],
+["ما جمع كلمة قلم؟","أقلام"],["ما مفرد كلمة نوافذ؟","نافذة"],["ما مثنى كلمة معلم؟","معلمان"],["ما ضد كلمة نظيف؟","متسخ"],["ما مرادف كلمة سريع؟","عاجل"],
+["أي الكلمات فعل مضارع؟","يلعب"],["أي الكلمات فعل أمر؟","اكتب"],["ما علامة رفع المبتدأ الأصلية؟","الضمة"],["ما علامة نصب المفعول به الأصلية؟","الفتحة"],["ما نوع كلمة (في)؟","حرف جر"],
+["ما جمع كلمة زهرة؟","زهور"],["ما مفرد كلمة كتب؟","كتاب"],["ما ضد كلمة ظلام؟","نور"],["ما مرادف كلمة منزل؟","بيت"],["ما ضد كلمة كريم؟","بخيل"],
+["ما جمع كلمة طبيب؟","أطباء"],["ما مفرد كلمة بحار؟","بحر"],["ما مثنى كلمة شجرة؟","شجرتان"],["ما ضد كلمة بداية؟","نهاية"],["ما مرادف كلمة جميل؟","حسن"],
+["ما نوع الجملة التي تبدأ باسم؟","اسمية"],["ما نوع الجملة التي تبدأ بفعل؟","فعلية"],["ما جمع كلمة طفل؟","أطفال"],["ما مفرد كلمة نساء؟","امرأة"],["ما ضد كلمة صعب؟","سهل"],
+["ما مرادف كلمة يساعد؟","يعاون"],["ما ضد كلمة قوي؟","ضعيف"],["ما جمع كلمة باب؟","أبواب"],["ما مفرد كلمة أقلام؟","قلم"],["ما مثنى كلمة طالبة؟","طالبتان"],
+["ما الكلمة التي تدل على مكان؟","مكتبة"],["ما ضد كلمة فوق؟","تحت"],["ما مرادف كلمة بدأ؟","شرع"],["ما جمع كلمة جبل؟","جبال"],["ما مفرد كلمة فواكه؟","فاكهة"],
+["ما ضد كلمة ممتلئ؟","فارغ"],["ما مرادف كلمة هادئ؟","ساكن"],["ما جمع كلمة نهر؟","أنهار"],["ما مفرد كلمة رسائل؟","رسالة"],["ما ضد كلمة انتصار؟","هزيمة"]
+],
+"علوم": [
+["ما الغاز الذي يحتاجه الإنسان للتنفس؟","الأكسجين"],["ما العضو الذي يضخ الدم؟","القلب"],["ما أكبر عضو في جسم الإنسان؟","الجلد"],["ما الجزء الذي يمتص الماء في النبات؟","الجذر"],["ما مصدر الطاقة الرئيسي للأرض؟","الشمس"],
+["ما حالة الماء في صورة بخار؟","غازية"],["ما اسم تحول الماء إلى بخار؟","التبخر"],["ما اسم تحول البخار إلى قطرات ماء؟","التكاثف"],["ما القوة التي تجذب الأشياء نحو الأرض؟","الجاذبية"],["ما الكوكب الأقرب إلى الشمس؟","عطارد"],
+["ما الكوكب الأحمر؟","المريخ"],["ما النجم الذي يقع في مركز مجموعتنا الشمسية؟","الشمس"],["ما العضو المسؤول عن التفكير؟","الدماغ"],["ما العضوان اللذان ينقيان الدم؟","الكليتان"],["ما الجزء الذي يحمل أوراق النبات؟","الساق"],
+["ما المادة التي تصنع منها أقلام الرصاص؟","الغرافيت"],["ما المعدن السائل في درجة حرارة الغرفة؟","الزئبق"],["ما وحدة قياس القوة؟","النيوتن"],["ما وحدة قياس الكتلة الشائعة؟","الكيلوغرام"],["ما الجهاز الذي يقيس الكتلة؟","الميزان"],
+["ما اسم العملية التي يصنع بها النبات غذاءه؟","البناء الضوئي"],["أي جزء من النبات يصنع الغذاء غالباً؟","الأوراق"],["ما الغاز الذي تطلقه النباتات في البناء الضوئي؟","الأكسجين"],["ما مصدر الصوت؟","اهتزاز الأجسام"],["هل ينتقل الصوت في الفراغ؟","لا"],
+["ما أسرع حاسة استجابةً للمؤثرات في الجسم؟","البصر"],["ما العضو الذي نسمع به؟","الأذن"],["ما العضو الذي نرى به؟","العين"],["ما العضو الذي نميز به الروائح؟","الأنف"],["ما العضو الذي يساعد على تذوق الطعام؟","اللسان"],
+["كم عدد عظام الإنسان البالغ تقريباً؟","206"],["كم عدد حجرات قلب الإنسان؟","4"],["ما الفيتامين الذي يساعد ضوء الشمس الجسم على تكوينه؟","فيتامين د"],["ما العنصر الذي يحتاجه الدم لنقل الأكسجين؟","الحديد"],["ما اسم مركز الذرة؟","النواة"],
+["ما الشحنة الكهربائية للإلكترون؟","سالبة"],["ما الشحنة الكهربائية للبروتون؟","موجبة"],["ما اسم انتقال الحرارة في السوائل والغازات بحركة المادة؟","الحمل"],["ما المادة التي تسمح بمرور التيار الكهربائي؟","موصل"],["ما المادة التي لا تسمح بسهولة بمرور التيار؟","عازل"],
+["ما اسم تحول المادة من صلب إلى سائل؟","الانصهار"],["ما اسم تحول السائل إلى صلب؟","التجمد"],["ما اسم تحول الصلب مباشرة إلى غاز؟","التسامي"],["ما الجهاز الذي يستخدم لرؤية الأجرام البعيدة؟","التلسكوب"],["ما الجهاز الذي يكبر الأجسام الدقيقة؟","المجهر"],
+["ما أقرب نجم إلى الأرض؟","الشمس"],["ما الطبقة التي تحمي الأرض من الأشعة فوق البنفسجية؟","الأوزون"],["ما اسم الصخور المنصهرة داخل الأرض؟","الصهارة"],["ما اسم اهتزاز سطح الأرض؟","الزلزال"],["ما اسم تحول بخار الماء إلى سائل؟","التكاثف"]
+],
+"جغرافيا": [
+["ما عاصمة مصر؟","القاهرة"],["ما عاصمة الأردن؟","عمّان"],["ما عاصمة سوريا؟","دمشق"],["ما عاصمة لبنان؟","بيروت"],["ما عاصمة السعودية؟","الرياض"],
+["ما عاصمة الإمارات؟","أبوظبي"],["ما عاصمة قطر؟","الدوحة"],["ما عاصمة الكويت؟","الكويت"],["ما عاصمة البحرين؟","المنامة"],["ما عاصمة عُمان؟","مسقط"],
+["ما عاصمة تركيا؟","أنقرة"],["ما عاصمة فرنسا؟","باريس"],["ما عاصمة إيطاليا؟","روما"],["ما عاصمة ألمانيا؟","برلين"],["ما عاصمة إسبانيا؟","مدريد"],
+["ما عاصمة المملكة المتحدة؟","لندن"],["ما عاصمة روسيا؟","موسكو"],["ما عاصمة الصين؟","بكين"],["ما عاصمة اليابان؟","طوكيو"],["ما عاصمة الهند؟","نيودلهي"],
+["ما عاصمة أستراليا؟","كانبيرا"],["ما عاصمة كندا؟","أوتاوا"],["ما عاصمة الولايات المتحدة؟","واشنطن"],["ما عاصمة البرازيل؟","برازيليا"],["ما عاصمة الأرجنتين؟","بوينس آيرس"],
+["في أي قارة تقع البرازيل؟","أمريكا الجنوبية"],["في أي قارة تقع نيجيريا؟","أفريقيا"],["في أي قارة تقع اليابان؟","آسيا"],["في أي قارة تقع ألمانيا؟","أوروبا"],["في أي قارة تقع كندا؟","أمريكا الشمالية"],
+["ما أكبر قارات العالم مساحة؟","آسيا"],["ما أصغر قارات العالم مساحة؟","أستراليا"],["ما أكبر دولة في العالم مساحة؟","روسيا"],["ما البحر الذي يقع بين السعودية وأفريقيا؟","البحر الأحمر"],["ما النهر الذي يمر في مصر؟","النيل"],
+["ما النهران المشهوران في العراق؟","دجلة والفرات"],["ما المضيق الذي يصل الخليج العربي بخليج عُمان؟","هرمز"],["ما المحيط الواقع غرب أفريقيا؟","الأطلسي"],["ما المحيط الواقع شرق آسيا؟","الهادئ"],["ما البحر الذي يفصل أوروبا عن أفريقيا؟","البحر المتوسط"],
+["ما أعلى قمة جبلية في أفريقيا؟","كليمنجارو"],["ما الصحراء الكبرى؟","أكبر صحراء حارة"],["ما عاصمة المغرب؟","الرباط"],["ما عاصمة تونس؟","تونس"],["ما عاصمة الجزائر؟","الجزائر"],
+["ما عاصمة السودان؟","الخرطوم"],["ما عاصمة اليمن؟","صنعاء"],["ما عاصمة أفغانستان؟","كابل"],["ما عاصمة كوريا الجنوبية؟","سيول"],["ما عاصمة اليونان؟","أثينا"]
+],
+"حيوانات ومعلومات": [
+["ما أسرع حيوان بري؟","الفهد"],["ما أكبر حيوان يعيش في البحر؟","الحوت الأزرق"],["ما الحيوان الذي ينام واقفاً أحياناً؟","الحصان"],["ما الحيوان المعروف بتغيير لونه؟","الحرباء"],["ما الحيوان الذي يحمل صغاره في جراب؟","الكنغر"],
+["ما الطائر الذي يستطيع تقليد كلام الإنسان؟","الببغاء"],["ما الحيوان الذي يمتلك خرطوماً طويلاً؟","الفيل"],["ما الحيوان الذي يصنع بيتاً من خيوطه؟","العنكبوت"],["ما الحيوان المعروف بقدرته على القفز لمسافات بعيدة؟","الكنغر"],["ما الحيوان الذي يعيش في القطب الجنوبي؟","البطريق"],
+["ماذا يسمى صغير الضفدع؟","شرغوف"],["ماذا يسمى صغير الأسد؟","شبل"],["ماذا يسمى صغير الحصان؟","مهر"],["ماذا يسمى بيت النحل؟","خلية"],["ماذا يسمى صوت الكلب؟","نباح"],
+["أي حيوان يُعرف بملك الغابة؟","الأسد"],["أي حيوان له سنام أو سنامان؟","الجمل"],["أي حيوان بحري له ثمانية أذرع؟","الأخطبوط"],["أي حيوان يمتلك درعاً ويحمل بيته؟","السلحفاة"],["أي حيوان ينتج الصوف؟","الخروف"],
+["كم عدد أرجل العنكبوت؟","8"],["كم عدد أرجل الحشرة؟","6"],["ما الحيوان الذي يتغذى على الخيزران غالباً؟","الباندا"],["ما الطائر الذي لا يطير ويعيش في أستراليا؟","الإيمو"],["ما الحيوان الذي يُنتج الحرير؟","دودة القز"],
+["ما اسم صغير البقرة؟","عجل"],["ما اسم أنثى الأسد؟","لبؤة"],["ما اسم ذكر النحلة؟","اليعسوب الذكر"],["أي حيوان يُعرف بذاكرته القوية؟","الفيل"],["أي حيوان يستطيع العيش في الماء واليابسة؟","الضفدع"],
+["كم عدد أيام السنة العادية؟","365"],["كم عدد أشهر السنة؟","12"],["ما اللغة الرسمية في البرازيل؟","البرتغالية"],["ما العملة الرسمية في اليابان؟","الين"],["ما اسم الكتاب المقدس عند المسلمين؟","القرآن الكريم"],
+["كم عدد ألوان إشارة المرور الأساسية؟","3"],["ما اللون الناتج من مزج الأحمر والأصفر؟","البرتقالي"],["ما اللون الناتج من مزج الأزرق والأصفر؟","الأخضر"],["ما الآلة الموسيقية ذات الأوتار والمفاتيح؟","البيانو"],["ما الآلة الموسيقية التي تُعزف بالقوس؟","الكمان"],
+["كم عدد أيام الأسبوع؟","7"],["ما الفصل الذي تتساقط فيه أوراق كثير من الأشجار؟","الخريف"],["ما الفصل الأكثر حرارة في أغلب المناطق؟","الصيف"],["ما وسيلة النقل التي تسير على سكة حديد؟","القطار"],["ما وسيلة النقل التي تطير في الجو؟","الطائرة"],
+["ما اسم المكان الذي تُعرض فيه اللوحات الفنية؟","المعرض"],["ما اسم الشخص الذي يكتب الكتب؟","المؤلف"],["ما اسم الشخص الذي يعالج المرضى؟","الطبيب"],["ما اسم المكان الذي تُحفظ فيه الكتب للقراءة؟","المكتبة"],["ما اسم الجهاز المستخدم لالتقاط الصور؟","الكاميرا"]
+]
+};
+const extraBank=[];
+for (const [category, rows] of Object.entries(extraRows)) {
+ const answers=rows.map(r=>r[1]);
+ rows.forEach(([question,answer],i)=>{
+  const distractors=[];
+  for(let step=1;step<answers.length && distractors.length<3;step++){
+   const candidate=answers[(i+step*7)%answers.length];
+   if(candidate!==answer && !distractors.includes(candidate)) distractors.push(candidate);
+  }
+  const options=distractors.slice();
+  const correctIndex=(i*3+1)%4; options.splice(correctIndex,0,answer);
+  extraBank.push([category,category==="حساب"?"🔢":category==="لغة عربية"?"📚":category==="علوم"?"🔬":category==="جغرافيا"?"🌍":"🐾",question,options,correctIndex,"الإجابة الصحيحة هي: "+answer+"."]);
+ });
+}
+const fullBank=bank.concat(extraBank.slice(0,249));
+if(fullBank.length!==300) console.error("Question bank count:",fullBank.length);
+
+const outfits=[
+ {name:"الفستان الملكي",icon:"👸🏻",price:0},
+ {name:"تاج الذهب",icon:"👑",price:30},
+ {name:"الأميرة الوردية",icon:"💗",price:50},
+ {name:"أميرة الألماس",icon:"💎",price:80},
+ {name:"أميرة النجوم",icon:"🌟",price:120},
+ {name:"أميرة الفراشات",icon:"🦋",price:160},
+ {name:"أميرة القمر",icon:"🌙",price:200},
+ {name:"أميرة الجوهرة",icon:"💠",price:250}
+];
+// مزامنة التقدم بين جميع الهواتف عبر Supabase
+const CLOUD_URL="https://chbiwtcixoymsyiusgvg.supabase.co";
+const CLOUD_KEY="sb_publishable_pNgeR2Px6BO5n2Xt8p5UiQ_FFNFqLD3";
+const CLOUD_TABLE="game_progress";
+let cloudReady=false, cloudQueue=Promise.resolve(), cloudSaveVersion=0;
+function playerKey(name){return name.trim().replace(/\s+/g," ").toLocaleLowerCase("ar");}
+function cloudHeaders(extra={}){return {"apikey":CLOUD_KEY,"Authorization":"Bearer "+CLOUD_KEY,"Content-Type":"application/json",...extra};}
+async function cloudLoad(name){
+ const key=playerKey(name);
+ const url=CLOUD_URL+"/rest/v1/"+CLOUD_TABLE+"?player_name=eq."+encodeURIComponent(key)+"&select=progress";
+ const r=await fetch(url,{headers:cloudHeaders(),cache:"no-store"});
+ if(!r.ok) throw new Error("Cloud load "+r.status);
+ const rows=await r.json(); return rows.length?rows[0].progress:null;
+}
+function cloudSave(name,profile){
+ const version=++cloudSaveVersion, key=playerKey(name);
+ cloudQueue=cloudQueue.catch(()=>{}).then(async()=>{
+  const url=CLOUD_URL+"/rest/v1/"+CLOUD_TABLE;
+  const r=await fetch(url,{method:"POST",headers:cloudHeaders({"Prefer":"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({player_name:key,progress:profile,updated_at:new Date().toISOString()})});
+  if(!r.ok) throw new Error("Cloud save "+r.status);
+  if(version===cloudSaveVersion){cloudReady=true;const el=$("syncStatus");if(el)el.textContent="☁️ تم حفظ تقدمك ويمكن استعادته من أي هاتف";}
+ }).catch(e=>{console.warn("Cloud sync unavailable",e);const el=$("syncStatus");if(el)el.textContent="⚠️ الحفظ على هذا الجهاز فقط حالياً؛ تحقق من إعداد قاعدة البيانات والاتصال.";});
+ return cloudQueue;
+}
+const old=(key,def)=>{try{let v=localStorage.getItem(key);return v===null?def:JSON.parse(v)}catch(e){return def}};
+let playerProfiles=old("hnPlayers",{});
+let activePlayer="";
+let gems=50,unlocked=1,stars=0,best=0,owned=[0],outfit=0,sound=true,history=[];
+let world=0,questions=[],index=0,score=0,correct=0,locked=false,earned=0,usedHint=false,usedFifty=false,usedSkip=false,review=[];
+let lastResult=null,activeGame=false,selectedAnswer=null,currentProgress=null,usedQuestionIds=[],completedStages=[];
+function save(){
+ if(!activePlayer)return;
+ try{
+  const progress=activeGame?{world,questions,index,score,correct,earned,review,locked,usedHint,usedFifty,usedSkip,selectedAnswer,message:($("message")&&$("message").textContent)||""}:null;
+  playerProfiles[activePlayer]={name:activePlayer,gems,unlocked,stars,best,owned,outfit,sound,history:history.slice(0,20),lastResult,progress,usedQuestionIds,completedStages};
+  localStorage.setItem("hnPlayers",JSON.stringify(playerProfiles));
+  currentProgress=progress;
+  cloudSave(activePlayer,playerProfiles[activePlayer]);
+ }catch(e){console.warn("تعذر حفظ ملف اللاعب على هذا المتصفح",e)}
+ try{update()}catch(e){}
+}
+function loadPlayer(name){
+ const profile=playerProfiles[name]||{};
+ gems=Number.isFinite(profile.gems)?profile.gems:50;
+ unlocked=Math.min(worlds.length,Math.max(1,Number(profile.unlocked)||1));
+ stars=Number(profile.stars)||0;best=Number(profile.best)||0;
+ owned=Array.isArray(profile.owned)?profile.owned:[0];outfit=Number(profile.outfit)||0;
+ sound=profile.sound!==false;history=Array.isArray(profile.history)?profile.history:[];
+ lastResult=profile.lastResult||null;currentProgress=profile.progress||null;usedQuestionIds=Array.isArray(profile.usedQuestionIds)?profile.usedQuestionIds:[];completedStages=Array.isArray(profile.completedStages)?profile.completedStages:[];
+ // ترحيل اللاعبين من النسخة السابقة: اعتبر المراحل الموجودة في سجل النتائج مكتملة.
+ history.forEach(h=>{const i=worlds.findIndex(w=>w.name===h.name);if(i>=0&&!completedStages.includes(i))completedStages.push(i);});
+ if(lastResult&&Number.isInteger(lastResult.world)&&!completedStages.includes(lastResult.world))completedStages.push(lastResult.world);
+ completedStages.forEach(i=>{for(let q=i*10;q<(i+1)*10;q++){const id="q"+q;if(!usedQuestionIds.includes(id))usedQuestionIds.push(id);}});
+ world=0;questions=[];index=0;score=0;correct=0;earned=0;review=[];locked=false;activeGame=false;selectedAnswer=null;
+}
+async function enterPlayer(){
+ const name=$("playerName").value.trim().replace(/\\s+/g," ");
+ if(!name){alert("اكتبي اسم اللاعب أولاً.");$("playerName").focus();return}
+ activePlayer=name;
+ $("syncStatus").textContent="⏳ جارٍ استرجاع تقدم اللاعب من الخادم...";
+ try{
+  const remote=await cloudLoad(name);
+  if(remote&&typeof remote==="object"){
+   // التقدم السحابي هو المرجع المشترك بين الأجهزة، مع الاحتفاظ به محلياً أيضاً.
+   playerProfiles[name]=remote;
+  }
+  cloudReady=true;
+  $("syncStatus").textContent=remote?"☁️ تم استرجاع مرحلتك ونتائجك من الأجهزة الأخرى.":"✨ لاعب جديد؛ سيُحفظ تقدمك سحابياً من الآن.";
+ }catch(e){
+  console.warn(e);
+  $("syncStatus").textContent="⚠️ تعذر الاتصال بالحفظ السحابي. تحقق من إعداد قاعدة البيانات.";
+ }
+ if(!playerProfiles[name])playerProfiles[name]={name};
+ loadPlayer(name);
+ $("welcomePlayer").textContent=name;
+ go("home");
+ if(currentProgress&&Array.isArray(currentProgress.questions))restoreProgress();
+}
+function switchPlayer(){
+ activePlayer="";
+ $("playerName").value="";
+ go("login");
+ $("playerName").focus();
+}
+function showKnownPlayers(){
+ const names=Object.keys(playerProfiles);
+ $("knownPlayers").textContent=names.length?"اللاعبون الذين استخدموا هذا الجهاز: "+names.join(" • "):"";
+}
+function update(){$("gems").textContent=gems;$("gameGems").textContent=gems;$("homeAvatar").textContent=outfits[outfit].icon;$("gameAvatar").textContent=outfits[outfit].icon;$("soundBtn").textContent=sound?"🔊":"🔇"}
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");update();window.scrollTo({top:0,behavior:"smooth"})}
+function tone(ok=true){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:190;g.gain.value=.045;o.start();o.stop(c.currentTime+.13);o.onended=()=>c.close()}catch(e){}}
+function toggleSound(){sound=!sound;save()}
+function map(){showMap();go("map")}
+function showMap(){let box=$("worlds");box.innerHTML="";worlds.forEach((w,i)=>{let b=document.createElement("button");b.className="world"+(i<unlocked?" done":"");b.disabled=i>=unlocked||completedStages.includes(i);b.innerHTML=`<span>${w.icon}</span>${w.name}<small>${completedStages.includes(i)?"✅ مكتملة — أسئلتها لن تتكرر":i<unlocked?"🔓 متاحة للعب":"🔒 أكملي المملكة السابقة"}</small>`;b.onclick=()=>start(i);box.appendChild(b)})}
+function start(w){
+ if(!Number.isInteger(w)||w<0||w>=worlds.length||w>=unlocked)return;
+ if(completedStages.includes(w)){alert("أكملتِ هذه المملكة من قبل، ولن نكرر أسئلتها. انتقلي إلى المملكة التالية 👑");return;}
+ activeGame=true;selectedAnswer=null;world=w;
+ questions=fullBank.slice(w*10,(w+1)*10).map((q,i)=>{let copy=q.slice();copy.push("q"+(w*10+i));return copy;});
+ if(questions.some(q=>usedQuestionIds.includes(q[6]))){alert("أسئلة هذه المملكة استُخدمت سابقاً. انتقلي إلى المملكة التالية.");return;}
+ // لكل مرحلة عشرة أسئلة خاصة بها من أصل 300 سؤال مختلف، مع خلط ترتيب الأسئلة والخيارات في الجولة.
+ for(let i=questions.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[questions[i],questions[j]]=[questions[j],questions[i]]}
+ index=0;score=0;correct=0;earned=0;review=[];
+ go("quiz");render();save();
+}
+function render(){locked=false;usedHint=false;usedFifty=false;usedSkip=false;let q=questions[index];$("score").textContent=score;$("number").textContent=(index+1)+"/10";$("category").textContent="📚 "+q[0];$("worldLabel").textContent=worlds[world].title;$("qicon").textContent=q[1];$("question").textContent=q[2];$("hintVisual").classList.add("hidden");setClueImage("🔍");$("hintCaption").textContent="تلميح بصري يساعدكِ على اكتشاف الإجابة";$("bar").style.width=(index/10*100)+"%";$("message").className="feedback";$("message").textContent="فكّري جيداً، ثم اختاري الإجابة الصحيحة 💗";$("next").classList.add("hidden");["hint","fifty","skip"].forEach(id=>$(id).disabled=false);let box=$("answers");box.innerHTML="";q[3].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${["أ","ب","ج","د"][i]}</span>${a}`;b.onclick=()=>answer(i,b);box.appendChild(b)});save()}
+function answer(n,btn){if(locked||btn.disabled)return;selectedAnswer=n;let q=questions[index],buttons=[...document.querySelectorAll(".answer")];locked=true;buttons.forEach(b=>b.disabled=true);let good=n===q[4];if(good){score+=10;correct++;gems+=3;earned+=3;stars++;tone(true);btn.classList.add("right");$("message").className="feedback good";$("message").textContent="رائعة يا أميرة! إجابة صحيحة 👑 "+q[5]}else{tone(false);btn.classList.add("wrong");buttons[q[4]].classList.add("right");$("message").className="feedback bad";$("message").textContent="ليست هذه الإجابة الصحيحة. الإجابة: "+q[3][q[4]]+". "+q[5]}review.push({q:q[2],answer:q[3][q[4]],good});$("next").classList.remove("hidden");$("next").textContent=index===9?"عرض النتيجة 🏆":"السؤال التالي ←";save()}
+function visualClue(q){
+ const answer=String(q[3][q[4]]).toLowerCase();
+ const clues=[
+  [/المشط/,"🪮","أداة لها أسنان وتُستخدم لترتيب الشعر."],
+  [/15|خمسة عشر/,"🔢","فكّري في ناتج جمع العددين."],
+  [/الجمل/,"🐪","حيوان مشهور بتحمّل العطش والسير في الصحراء."],
+  [/البيانو/,"🎹","آلة موسيقية فيها مفاتيح سوداء وبيضاء."],
+  [/الشمس/,"☀️","مصدر الضوء والحرارة في النهار."],
+  [/القمر/,"🌙","نراه مضيئاً في السماء ليلاً."],
+  [/الأسد/,"🦁","يُلقّب بملك الغابة."],
+  [/الفيل/,"🐘","حيوان ضخم له خرطوم طويل."],
+  [/النحلة/,"🐝","حشرة تصنع العسل."],
+  [/السمكة/,"🐟","تعيش وتتنفس في الماء."],
+  [/الكتاب/,"📖","نقرأ منه المعلومات والقصص."],
+  [/القلم/,"✏️","نستخدمه للكتابة."],
+  [/الماء/,"💧","نشربه ولا تستغني عنه الحياة."],
+  [/النار/,"🔥","تعطي حرارة وقد تُصدر ضوءاً."],
+  [/الساعة/,"🕒","تساعدنا على معرفة الوقت."],
+  [/الثلج/,"🧊","ماء متجمّد وبارد جداً."],
+  [/الطائرة/,"✈️","وسيلة نقل تطير في السماء."],
+  [/السيارة/,"🚗","وسيلة نقل تسير على الطرق."],
+  [/الشجرة/,"🌳","لها جذع وأغصان وأوراق."],
+  [/الوردة|الزهرة/,"🌹","نبتة جميلة ذات رائحة أو ألوان."],
+  [/الحاسوب|الكمبيوتر/,"💻","جهاز نستخدمه للكتابة والتعلّم."],
+  [/الهاتف/,"📱","جهاز نتصل ونتواصل بواسطته."],
+  [/العراق/,"🇮🇶","بلد عربي عاصمته بغداد."],
+  [/بغداد/,"🏙️","عاصمة العراق."],
+  [/البيضة/,"🥚","تضعها الدجاجة."],
+  [/العسل/,"🍯","مادة حلوة تصنعها النحلة."],
+  [/الظل/,"🌤️","يتكوّن عندما يحجب جسمٌ الضوء."],
+  [/الصدى/,"🏞️","صوت يعود إلينا بعد انعكاسه."],
+  [/المفتاح/,"🔑","نستخدمه لفتح الأقفال."],
+  [/المرآة/,"🪞","نرى صورتنا فيها."]
+ ];
+ const found=clues.find(([re])=>re.test(answer));
+ return found?{icon:found[1],caption:found[2]}:{icon:q[1]||"💡",caption:"انتبهي إلى الرمز وفكّري في علاقته بالسؤال: "+q[5]};
+}
+function setClueImage(icon){
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4f1"/><stop offset="1" stop-color="#fff4cf"/></linearGradient></defs><rect width="320" height="190" rx="24" fill="url(#g)"/><circle cx="160" cy="95" r="68" fill="#ffffff" opacity=".78"/><text x="160" y="125" font-size="92" text-anchor="middle">${icon}</text></svg>`;
+ $("clueImage").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function hint(){if(locked||usedHint)return;if(gems<5){say("تحتاجين إلى 5 جواهر لاستخدام التلميح.");return}gems-=5;usedHint=true;$("hint").disabled=true;let q=questions[index],clue=visualClue(q);setClueImage(clue.icon);$("hintCaption").textContent=clue.caption;$("hintVisual").classList.remove("hidden");say("💡 ظهر التلميح المصوّر فوق السؤال. حاولي اكتشاف الإجابة!");save()}
+function fifty(){if(locked||usedFifty)return;if(gems<8){say("تحتاجين إلى 8 جواهر.");return}gems-=8;usedFifty=true;$("fifty").disabled=true;let q=questions[index],buttons=[...document.querySelectorAll(".answer")],wrong=[0,1,2,3].filter(i=>i!==q[4]);wrong.sort(()=>Math.random()-.5).slice(0,2).forEach(i=>{buttons[i].disabled=true;buttons[i].style.opacity=".28"});say("✂️ حذفنا إجابتين خاطئتين. اختاري من الإجابتين المتبقيتين.");save()}
+function skip(){if(locked||usedSkip)return;selectedAnswer=null;if(gems<10){say("تحتاجين إلى 10 جواهر لتخطي السؤال.");return}gems-=10;usedSkip=true;let q=questions[index];locked=true;review.push({q:q[2],answer:q[3][q[4]],good:false});$("message").className="feedback";$("message").textContent="تم تخطي السؤال. الإجابة الصحيحة هي: "+q[3][q[4]]+". "+q[5];document.querySelectorAll(".answer").forEach(b=>b.disabled=true);$("answers").children[q[4]].classList.add("right");$("next").classList.remove("hidden");$("next").textContent=index===9?"عرض النتيجة 🏆":"السؤال التالي ←";save()}
+function say(t){$("message").textContent=t}
+function next(){if(!locked)return;index++;selectedAnswer=null;if(index>=10){finish();return}save();render()}
+function finish(){
+ // لا نجعل تعذّر التخزين في بعض الهواتف يمنع إظهار النتيجة أو الانتقال.
+ activeGame=false;
+ best=Math.max(best,score);
+ // تثبيت أسئلة المرحلة كمستخدمة نهائياً لهذا اللاعب لمنع تكرارها على أي جهاز.
+ questions.forEach(q=>{if(q[6]&&!usedQuestionIds.includes(q[6]))usedQuestionIds.push(q[6]);});
+ if(!completedStages.includes(world))completedStages.push(world);
+ // إكمال المرحلة يفتح المرحلة التالية تلقائياً على جميع الأجهزة.
+ unlocked=Math.max(unlocked,Math.min(worlds.length,world+2));
+ gems+=10;earned+=10;
+ const completed={name:worlds[world].name,world,score,correct,earned,date:new Date().toLocaleDateString("ar-IQ"),review:review.slice()};
+ history.unshift({name:completed.name,score,correct,date:completed.date});
+ lastResult=completed;
+ save();
+ showMap();
+ renderResult(lastResult);
+ go("result");
+}
+function renderResult(res){
+ if(!res){$("resultTitle").textContent="لم تكملي أي مملكة بعد";$("resultText").textContent="ابدئي اللعب، وبعد إكمال المرحلة ستظهر نتيجتك هنا."; $("resultPoints").textContent="—";$("correctCount").textContent="0/10";$("earnedGems").textContent="0";$("resultReview").innerHTML="";$("continue").style.display="none";return}
+ $("bar").style.width="100%";
+ $("resultIcon").textContent=res.correct>=8?"👑":res.correct>=5?"🏅":"🌷";
+ $("resultTitle").textContent=res.correct>=8?"يا لها من أميرة عبقرية!":res.correct>=5?"أحسنتِ يا أميرة!":"لا تستسلمي يا أميرة!";
+ $("resultText").textContent=`أنهيتِ ${res.name}. ${res.correct>=6?"لقد فتحتِ طريق المملكة التالية!":"حاولي مرة أخرى لتحصلي على نتيجة أعلى."}`;
+ $("resultPoints").textContent=res.score+" ⭐";
+ $("correctCount").textContent=res.correct+"/10";$("earnedGems").textContent=res.earned;
+ const completedWorld=Number.isInteger(res.world)?res.world:worlds.findIndex(w=>w.name===res.name);
+ $("continue").style.display=completedWorld>=0&&completedWorld<worlds.length-1?"block":"none";
+ let r=$("resultReview");r.innerHTML="<h2 style='font-size:17px;text-align:right'>مراجعة إجاباتكِ</h2>";
+ (res.review||[]).forEach((x,i)=>{let d=document.createElement("div");d.className="history";d.innerHTML=`<b>${i+1}. ${x.good?"✅":"📘"} ${x.q}</b><br>الإجابة الصحيحة: ${x.answer}`;r.appendChild(d)});
+}
+function showLastResult(){if(!lastResult){renderResult(null);go("result");return}renderResult(lastResult);go("result")}
+function nextWorld(){
+ const nextIndex=Math.min(world+1,worlds.length-1);
+ if(world>=worlds.length-1){map();return}
+ unlocked=Math.max(unlocked,nextIndex+1);
+ save();
+ start(nextIndex);
+}
+function leaveQuiz(){if(confirm("هل تريدين الخروج؟ لن تُحتسب نتيجة هذه الجولة."))map()}
+function store(){let box=$("shop");box.innerHTML="";outfits.forEach((o,i)=>{let d=document.createElement("div");d.className="item";let b=document.createElement("button");b.className="btn "+(owned.includes(i)?"gold":"");b.textContent=outfit===i?"مستخدمة ✓":owned.includes(i)?"اختيار":"شراء";b.onclick=()=>{if(owned.includes(i)){outfit=i;save();store()}else if(gems>=o.price){gems-=o.price;owned.push(i);outfit=i;save();store()}else alert("الجواهر غير كافية، تابعي اللعب لجمع المزيد 💗")};d.innerHTML=`<div class="emoji">${o.icon}</div><b>${o.name}</b><p>💎 ${o.price===0?"مجانية":o.price+" جوهرة"}</p>`;d.appendChild(b);box.appendChild(d)});go("store")}
+function profile(){$("pStars").textContent=stars;$("pGems").textContent=gems;$("pWorlds").textContent=unlocked;$("pBest").textContent=best;$("pClothes").textContent=owned.length;$("profileAvatar").textContent=outfits[outfit].icon;let h=$("history");h.innerHTML="";if(!history.length)h.innerHTML='<div class="history">لا توجد نتائج بعد. ابدئي أول مغامرة! 🌸</div>';history.forEach(x=>{let d=document.createElement("div");d.className="history";d.textContent=`${x.name} — ${x.score} نقطة — ${x.correct}/10 صحيحة — ${x.date}`;h.appendChild(d)});go("profile")}
+function daily(){let day=new Date().toLocaleDateString("en-CA");if(localStorage.hnDaily===day){alert("استلمتِ هديتكِ اليوم! عودي غداً 🎁");return}gems+=15;localStorage.hnDaily=day;save();alert("مبروك! حصلتِ على 15 جوهرة 💎")}
+function restoreProgress(){
+ const p=currentProgress;if(!p||!Array.isArray(p.questions)||p.questions.length!==10||!Number.isInteger(p.world)||p.world<0||p.world>=worlds.length||!Number.isInteger(p.index)||p.index<0||p.index>9){currentProgress=null;save();return;}
+ world=p.world;questions=p.questions.map((q,i)=>{if(!q[6])q[6]="q"+(p.world*10+i);return q;});index=p.index;score=p.score;correct=p.correct;earned=p.earned;review=p.review||[];locked=!!p.locked;usedHint=!!p.usedHint;usedFifty=!!p.usedFifty;usedSkip=!!p.usedSkip;selectedAnswer=p.selectedAnswer??null;activeGame=true;
+ go("quiz");render();
+ if(locked){
+  const bs=[...document.querySelectorAll(".answer")];bs.forEach(b=>b.disabled=true);
+  if(selectedAnswer!==null&&bs[selectedAnswer])bs[selectedAnswer].classList.add(selectedAnswer===questions[index][4]?"right":"wrong");
+  if(selectedAnswer!==questions[index][4]&&bs[questions[index][4]])bs[questions[index][4]].classList.add("right");
+  $("message").textContent=p.message||"تمت استعادة السؤال المحفوظ.";
+  $("message").className="feedback";
+  $("next").classList.remove("hidden");$("next").textContent=index===9?"عرض النتيجة 🏆":"السؤال التالي ←";
+ }
+ if(usedHint){const clue=visualClue(questions[index]);setClueImage(clue.icon);$("hintCaption").textContent=clue.caption;$("hintVisual").classList.remove("hidden");$("hint").disabled=true}
+ if(usedSkip)$("skip").disabled=true;
+}
+showKnownPlayers();go("login");update();
+</script>
+</body>
+</html>
